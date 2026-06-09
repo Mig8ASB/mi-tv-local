@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mi TV Local</title>
+  <meta name="description" content="Página local para reproducir señales abiertas y enlaces oficiales." />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+  <script defer src="channels.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">TV abierta / FAST / páginas oficiales</p>
+      <h1>Mi TV Local</h1>
+    </div>
+    <div class="top-actions">
+      <button id="themeToggle" class="ghost" type="button">Cambiar tema</button>
+      <a class="ghost link" href="#help">Ayuda</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="Categorías">
+      <div class="searchbox">
+        <label for="search">Buscar canal</label>
+        <input id="search" type="search" placeholder="Ej: DW, NASA, Real Madrid..." autocomplete="off" />
+      </div>
+      <nav id="categoryList" class="category-list"></nav>
+    </aside>
+
+    <section class="content">
+      <section class="player-panel">
+        <div class="player-head">
+          <div>
+            <p id="currentCategory" class="eyebrow">Selecciona un canal</p>
+            <h2 id="currentTitle">Reproductor</h2>
+          </div>
+          <div class="player-actions">
+            <button id="openOfficial" class="secondary" type="button" disabled>Abrir oficial</button>
+            <button id="openStream" class="secondary" type="button" disabled>Abrir stream</button>
+          </div>
+        </div>
+
+        <div id="playerShell" class="player-shell">
+          <div class="placeholder">
+            <strong>Elige un canal</strong>
+            <span>La web intentará reproducir HLS dentro del navegador. Si falla, usa “Abrir oficial”.</span>
+          </div>
+        </div>
+
+        <div id="status" class="status" role="status">
+          Consejo: para máxima compatibilidad, abre esta carpeta con un servidor local simple.
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <div>
+          <h2>Canales</h2>
+          <p id="countText"></p>
+        </div>
+        <div class="filters">
+          <button class="chip active" type="button" data-filter="all">Todos</button>
+          <button class="chip" type="button" data-filter="hls">Reproducibles aquí</button>
+          <button class="chip" type="button" data-filter="official">Con página oficial</button>
+        </div>
+      </section>
+
+      <section id="channelGrid" class="grid" aria-live="polite"></section>
+
+      <section id="help" class="help">
+        <h2>Notas de uso</h2>
+        <p>
+          Esta página mezcla dos estrategias: reproducción directa HLS dentro del navegador y apertura de la página oficial del canal.
+          No todos los canales permiten iframe o reproducción directa por CORS, geobloqueo o cambios del proveedor.
+        </p>
+        <ol>
+          <li>Abre <strong>index.html</strong> directamente.</li>
+          <li>Si algunos HLS fallan, abre la carpeta con servidor local: <code>python -m http.server 8080</code> y entra a <code>http://localhost:8080</code>.</li>
+          <li>Si un canal no reproduce aquí, presiona <strong>Abrir oficial</strong>.</li>
+        </ol>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

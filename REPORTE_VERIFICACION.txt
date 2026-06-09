@@ -1,0 +1,34 @@
+REPORTE DE VERIFICACIÓN
+Canales incluidos: 65
+Categorías: Alemania, Chile, Ciencia y Educación, Deportes, Europa, FreeTV / Novelas, Noticias EN, Noticias ES, Noticias FR
+
+Checks:
+- index.html existe: OK
+- styles.css existe: OK
+- channels.js existe: OK
+- app.js existe: OK
+- canales cargados: OK
+- sin URLs duplicadas HLS: OK
+- campos mínimos OK: OK
+- sintaxis app.js: OK
+- referencia styles.css: OK
+- referencia channels.js: OK
+- referencia app.js: OK
+- referencia hls.js: OK
+
+Node check: OK
+
+Canales clave verificados en el listado:
+- DW Español: OK
+- France 24 Español: OK
+- Euronews Español: OK
+- FIFA+: OK
+- Real Madrid TV Español: OK
+- Top Barça Español: OK
+- Red Bull TV: OK
+- NASA Live: OK
+- TED: OK
+- Popular Science: OK
+- FreeTV Estelar: OK
+Actualización extra:
+- Soporte futuro iframe/embed en app.js: OK
